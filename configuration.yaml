@@ -77,14 +77,7 @@ sensor:
     headers:
       Content-Type: application/json
       Govee-API-Key: !secret govee_api_key
-    payload: >-
-      {
-        "requestId": "1_4",
-        "payload": {
-          "sku": "H7131",
-          "device": !secret govee_heater_1_device
-        }
-      }
+    payload: !secret govee_heater_1_state_payload
     value_template: >-
       {% if value_json is defined and value_json.payload is defined and value_json.payload.capabilities is defined %}
         {% set power = value_json.payload.capabilities | selectattr('instance', 'equalto', 'powerSwitch') | map(attribute='state') | map(attribute='value') | first | default(0) %}
@@ -107,14 +100,7 @@ sensor:
   #   headers:
   #     Content-Type: application/json
   #     Govee-API-Key: !secret govee_api_key
-  #   payload: >-
-  #     {
-  #       "requestId": "2_4",
-  #       "payload": {
-  #         "sku": "H7131",
-  #         "device": !secret govee_heater_2_device
-  #       }
-  #     }
+  #   payload: !secret govee_heater_2_state_payload
   #   value_template: >-
   #     {% if value_json is defined and value_json.payload is defined and value_json.payload.capabilities is defined %}
   #       {% set power = value_json.payload.capabilities | selectattr('instance', 'equalto', 'powerSwitch') | map(attribute='state') | map(attribute='value') | first | default(0) %}

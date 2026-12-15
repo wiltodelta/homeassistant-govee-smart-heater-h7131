@@ -47,7 +47,9 @@ wget --no-check-certificate --quiet \
 
 ### 3. Configure Home Assistant
 
-Add lines from configuration.yaml, scripts.yaml, automations.yaml and secrets.yaml to your configuration files. You should replace YOUR_GOVEE_API_KEY and YOUR_GOVEE_DEVICE_1_ID in these files beforehand. If you need to add a second device, uncomment the appropriate lines in scripts.yaml, configuration.yaml and automations.yaml.
+Merge the examples from `configuration.yaml`, `scripts.yaml`, `automations.yaml` and `secrets.yaml` into the matching Home Assistant files. In `secrets.yaml`, replace `YOUR_GOVEE_API_KEY` and both occurrences of `YOUR_GOVEE_DEVICE_1_ID` with your values. The scripts use the device ID directly. The REST sensor needs the entire JSON request in `govee_heater_1_state_payload` because Home Assistant only expands `!secret` as a YAML value.
+
+If you're upgrading, copy the new payload entry into `secrets.yaml` and replace the sensor's inline payload with `payload: !secret govee_heater_1_state_payload`. For a second heater, uncomment its entries in all four files and replace both occurrences of `YOUR_GOVEE_DEVICE_2_ID`.
 
 ### 4. Restart Home Assistant
 
